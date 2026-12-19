@@ -1,7 +1,8 @@
+<!DOCTYPE html>
 <html lang="ko" style="height: 100%;"><head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>HTML 변환기</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -15,13 +16,22 @@
         @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
         :root {
-            --lg-red: #a50034;
-            --lg-dark-gray: #333333;
-            --lg-mid-gray: #717171;
-            --lg-light-gray: #f4f4f4;
-            --radius-lg: 12px;
-            --radius-md: 8px;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --lg-red: #c81d77;
+            --brand-purple: #7c2ae8;
+            --brand-magenta: #c81d77;
+            --brand-crimson: #e6003a;
+            /* 붉은색 계열을 대체하는 빨강-보라 135도 브랜드 그라데이션 */
+            --brand-gradient: linear-gradient(135deg, #e6003a 0%, #c81d77 48%, #7c2ae8 100%);
+            --brand-gradient-hover: linear-gradient(135deg, #cc0033 0%, #b31668 48%, #6920cf 100%);
+            --brand-glow: 0 10px 24px -6px rgba(200, 29, 119, 0.42), 0 2px 8px rgba(124, 42, 232, 0.2);
+            --lg-dark-gray: #1d1d1f;
+            --lg-mid-gray: #6e6e73;
+            --lg-light-gray: #f5f5f7;
+            --apple-surface: rgba(255, 255, 255, 0.88);
+            --apple-border: rgba(0, 0, 0, 0.07);
+            --radius-lg: 22px;
+            --radius-md: 12px;
+            --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         /* ==========================================================================
@@ -1960,8 +1970,494 @@
                 transform: scale(1);
             }
         }
+
+        /* ==========================================================================
+           [Apple-Inspired Glass & Precision UI + 보라-빨강 135° 그라데이션 시스템]
+           - .content-service-view(내보내기/미리보기 본문)는 원본 로직 보호를 위해 제외
+           ========================================================================== */
+        body {
+            background-color: #f5f5f7;
+            background-image:
+                radial-gradient(at 8% 6%, rgba(124, 42, 232, 0.075) 0px, transparent 42%),
+                radial-gradient(at 92% 12%, rgba(230, 0, 58, 0.06) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(200, 29, 119, 0.05) 0px, transparent 45%);
+            background-attachment: fixed;
+            color: var(--lg-dark-gray);
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            gap: 22px;
+            max-width: 2240px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        /* macOS / iPadOS 스타일 플로팅 글래스 패널 */
+        .input-panel,
+        .preview-panel,
+        .chatbot-panel {
+            background: var(--apple-surface);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius-lg);
+            padding: 28px 30px;
+            transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 초슬림 macOS 스타일 스크롤바 */
+        .input-panel::-webkit-scrollbar,
+        .preview-panel::-webkit-scrollbar,
+        .chatbot-panel::-webkit-scrollbar,
+        .chat-history::-webkit-scrollbar,
+        .preview-frame::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .input-panel::-webkit-scrollbar-thumb,
+        .preview-panel::-webkit-scrollbar-thumb,
+        .chatbot-panel::-webkit-scrollbar-thumb,
+        .chat-history::-webkit-scrollbar-thumb,
+        .preview-frame::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.16);
+            border-radius: 999px;
+        }
+        .input-panel::-webkit-scrollbar-thumb:hover,
+        .preview-panel::-webkit-scrollbar-thumb:hover,
+        .chatbot-panel::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.28);
+        }
+
+        /* 패널 타이틀 & 섹션 구분선 (135° 그라데이션 액센트 바) */
+        h2.panel-title {
+            position: relative;
+            border-bottom: none;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            letter-spacing: -0.025em;
+            color: #1d1d1f;
+        }
+        h2.panel-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2.5px;
+            border-radius: 999px;
+            background: var(--brand-gradient);
+            opacity: 0.9;
+        }
+
+        /* 필수정보 입력 헤더 인라인 보더 대신 그라데이션 텍스트/라인 조화 */
+        .input-panel > div[style*="border-bottom: 2px solid var(--lg-red)"] {
+            border-bottom: 1px solid rgba(200, 29, 119, 0.22) !important;
+        }
+        .input-panel h3[style*="color: var(--lg-red)"] {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        /* 폼 입력창 & 라벨: Apple 스타일 정교한 포커스 링 */
+        .form-group label {
+            color: #1d1d1f;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 7px;
+        }
+        .form-group input[type="text"],
+        .chat-config-row input,
+        .chat-config-row select {
+            background: rgba(242, 242, 247, 0.78);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #1d1d1f;
+            transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input[type="text"]:hover {
+            background: rgba(242, 242, 247, 0.98);
+        }
+        .form-group input[type="text"]:focus,
+        .chat-config-row input:focus,
+        .chat-config-row select:focus {
+            background: #ffffff;
+            border-color: var(--brand-magenta);
+            box-shadow: 0 0 0 4px rgba(200, 29, 119, 0.14);
+            outline: none;
+        }
+
+        /* 에디터 컨테이너 & 프로스티드 툴바 */
+        .editor-container {
+            border: 1px solid var(--apple-border);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .editor-container:focus-within {
+            border-color: rgba(200, 29, 119, 0.45);
+            box-shadow: 0 0 0 3px rgba(200, 29, 119, 0.1);
+        }
+        .editor-toolbar {
+            background: rgba(245, 245, 247, 0.85);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 10px 12px;
+            gap: 6px;
+        }
+        .editor-toolbar button,
+        .custom-file-upload,
+        .editor-toolbar select,
+        .color-tool-split {
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.92);
+            color: #1d1d1f;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editor-toolbar button:hover,
+        .custom-file-upload:hover {
+            background: #ffffff;
+            border-color: rgba(200, 29, 119, 0.35);
+            color: var(--brand-magenta);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 동적 섹션 카드 */
+        .dynamic-section {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.25s, border-color 0.25s;
+        }
+        .dynamic-section:hover {
+            border-color: rgba(200, 29, 119, 0.18);
+            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 135° 보라-빨강 그라데이션 CTA & 버튼 시스템 */
+        .btn-primary,
+        .btn-convert,
+        .chat-send-btn,
+        .lang-btn.active {
+            background: var(--brand-gradient) !important;
+            color: #ffffff !important;
+            border: none;
+            box-shadow: var(--brand-glow);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, filter 0.2s;
+        }
+        .btn-primary:hover,
+        .btn-convert:hover,
+        .chat-send-btn:hover {
+            background: var(--brand-gradient-hover) !important;
+            transform: translateY(-1.5px);
+            box-shadow: 0 14px 28px -6px rgba(200, 29, 119, 0.48), 0 4px 10px rgba(124, 42, 232, 0.25);
+            opacity: 1;
+        }
+        .btn-primary:active,
+        .btn-convert:active,
+        .chat-send-btn:active {
+            transform: translateY(0) scale(0.985);
+        }
+        .btn-convert {
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-size: 16px;
+            letter-spacing: -0.015em;
+        }
+        .btn-primary {
+            border-radius: 11px;
+            padding: 10px 18px;
+        }
+
+        .btn-secondary {
+            background: rgba(242, 242, 247, 0.92);
+            color: #1d1d1f;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 11px;
+            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-secondary:hover {
+            background: #e8e8ed;
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-add-section {
+            border: 1.5px dashed rgba(124, 42, 232, 0.35);
+            background: rgba(124, 42, 232, 0.03);
+            color: #5e35b1;
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .btn-add-section:hover {
+            background: rgba(200, 29, 119, 0.06);
+            border-color: var(--brand-magenta);
+            color: var(--brand-magenta);
+        }
+
+        .btn-remove-section {
+            background: rgba(200, 29, 119, 0.08);
+            color: var(--brand-magenta);
+            border: 1px solid rgba(200, 29, 119, 0.2);
+            border-radius: 10px;
+        }
+        .btn-remove-section:hover {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(200, 29, 119, 0.3);
+        }
+
+        /* 언어 토글 세그먼트 컨트롤 (Apple Pill Style) */
+        .lang-btn-group {
+            background: rgba(118, 118, 128, 0.12);
+            border: none;
+            padding: 3px;
+            border-radius: 999px;
+        }
+        .lang-btn {
+            border-radius: 999px;
+            padding: 6px 16px;
+            color: #3a3a3c;
+        }
+
+        /* 미리보기 프레임 & 코드 출력창 */
+        .preview-frame {
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 16px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+        #codeOutput {
+            background: #1c1c1e;
+            color: #f5f5f7;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px;
+            box-sizing: border-box;
+        }
+        .copy-btn {
+            background: #1d1d1f;
+            border-radius: 9px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--brand-gradient);
+            box-shadow: 0 4px 12px rgba(200, 29, 119, 0.28);
+        }
+
+        /* AI 챗봇 패널 리디자인 */
+        .chat-history {
+            background: rgba(248, 248, 250, 0.85);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+        }
+        .chat-bubble {
+            border-radius: 16px;
+            padding: 11px 15px;
+        }
+        .chat-bubble.user {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 6px 16px -4px rgba(200, 29, 119, 0.35);
+        }
+        .chat-bubble.ai {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-bubble.system {
+            background: rgba(124, 42, 232, 0.06);
+            color: #4a237a;
+            border: 1px solid rgba(124, 42, 232, 0.14);
+            border-radius: 12px;
+        }
+        .chat-quick-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+        .chat-quick-btn:hover {
+            border-color: var(--brand-magenta);
+            color: var(--brand-magenta);
+            background: rgba(200, 29, 119, 0.07);
+            transform: translateY(-1px);
+        }
+        .chat-input-wrapper {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            padding: 8px 8px 8px 14px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .chat-input-wrapper:focus-within {
+            border-color: var(--brand-magenta);
+            box-shadow: 0 0 0 4px rgba(200, 29, 119, 0.12);
+        }
+        .chat-send-btn {
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+        }
+        .diff-box.diff-after {
+            background: rgba(200, 29, 119, 0.05);
+            border-left: 3px solid var(--brand-magenta);
+        }
+        .diff-label.label-after {
+            background: rgba(200, 29, 119, 0.12);
+            color: var(--brand-magenta);
+        }
+
+        /* 모달 & 오버레이 (Apple Sheet / Frosted Glass) */
+        .modal,
+        .chat-config-overlay {
+            background-color: rgba(18, 18, 22, 0.36);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .modal-content,
+        .chat-config-overlay-content {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.24);
+            animation: chatConfigModalShow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-content h2[style*="border-bottom: 2px solid var(--lg-red)"] {
+            border-bottom: 2px solid rgba(200, 29, 119, 0.25) !important;
+        }
+        .close-modal {
+            font-size: 24px;
+            color: #8e8e93;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            float: right;
+            transition: background 0.2s, color 0.2s;
+        }
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: #1d1d1f;
+        }
+
+        /* 입력창 초기화(×) 버튼 중앙 정렬 및 애플 스타일 폴리싱 */
+        .clear-btn {
+            right: 11px;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            background: rgba(142, 142, 147, 0.72);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .clear-btn:hover {
+            background: var(--brand-gradient);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        /* 로딩 스피너 */
+        #loadingOverlay {
+            background: rgba(245, 245, 247, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .spinner {
+            border: 3.5px solid rgba(124, 42, 232, 0.14);
+            border-top-color: #e6003a;
+            border-right-color: #7c2ae8;
+        }
+
+        /* 모바일 반응형 탭 & 터치 최적화 (Apple Tab Bar + Safe Area) */
+        .mobile-tabs {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 6px 12px;
+            padding-top: max(6px, env(safe-area-inset-top));
+            gap: 6px;
+        }
+        .mobile-tabs button {
+            position: relative;
+            min-height: 44px;
+            border-radius: 12px;
+            border-bottom: none;
+            color: #6e6e73;
+            font-size: 15px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .mobile-tabs button.active {
+            color: #ffffff;
+            background: var(--brand-gradient);
+            box-shadow: 0 4px 14px -4px rgba(200, 29, 119, 0.45);
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 0;
+                background: #f5f5f7;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            .input-panel,
+            .preview-panel,
+            .chatbot-panel {
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                box-shadow: none;
+                padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+            }
+            .form-group input[type="text"],
+            .chat-input-wrapper textarea,
+            .chat-config-row input,
+            .chat-config-row select {
+                font-size: 16px; /* iOS Safari 입력창 자동 확대 방지 */
+            }
+            .editor-toolbar button,
+            .custom-file-upload,
+            .btn-primary,
+            .btn-secondary,
+            .chat-quick-btn {
+                min-height: 44px;
+            }
+            .btn-convert {
+                position: sticky;
+                bottom: max(12px, env(safe-area-inset-bottom));
+                z-index: 100;
+            }
+        }
     </style>
-<link type="text/css" rel="stylesheet" charset="UTF-8" href="https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.zZZZhVqDDCw.L.W.O/am=BECAAQ/d=0/rs=AN8SPfreld5KM52lJgLi44qeAC03eRorPQ/m=el_main_css"><script type="text/javascript" charset="UTF-8" src="https://translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.ko.UWriXO31y74.O/am=BECAAQ/d=1/ed=1/rs=AN8SPfrEdflpSBAqz6zgDz62RC0lP1YdIg/m=el_main"></script></head>
+</head>
 
 <body style="position: relative; min-height: 100%; top: 0px;">
     <div id="loadingOverlay">
@@ -2042,7 +2538,7 @@
                 <option value="바탕">바탕</option>
                 <option value="Arial">Arial</option>
             </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" id="fontSizeSelect" onmousedown="event.stopPropagation()">
+            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                 <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
                 <option value="10px">10</option><option value="11px">11</option><option value="12px" selected="">12</option>
                 <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
@@ -2090,7 +2586,7 @@
                 <label>1. 증상 <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">(제목 수정
                         가능_아래항목에 제목만 입력하세요. 번호는 자동부여됩니다.)</span></label>
                 <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <input type="text" id="inSymptomTitle" value="증상" style="flex:1;">
+                    <input type="text" id="inSymptomTitle" placeholder="예시: 증상" style="flex:1;">
                 </div>
                 <div class="editor-container">
                     <div class="editor-toolbar">
@@ -2103,7 +2599,7 @@
                 <option value="바탕">바탕</option>
                 <option value="Arial">Arial</option>
             </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" id="fontSizeSelect" onmousedown="event.stopPropagation()">
+            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                 <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
                 <option value="10px">10</option><option value="11px">11</option><option value="12px" selected="">12</option>
                 <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
@@ -2147,7 +2643,7 @@
                 <label>2. 불량 원인 <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">(제목
                         수정 가능_아래항목에 제목만 입력하세요. 번호는 자동부여됩니다.)</span></label>
                 <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <input type="text" id="inCauseTitle" value="불량 원인" style="flex:1;">
+                    <input type="text" id="inCauseTitle" placeholder="예시: 불량 원인" style="flex:1;">
                 </div>
                 <div class="editor-container">
                     <div class="editor-toolbar">
@@ -2160,7 +2656,7 @@
                 <option value="바탕">바탕</option>
                 <option value="Arial">Arial</option>
             </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" id="fontSizeSelect" onmousedown="event.stopPropagation()">
+            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                 <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
                 <option value="10px">10</option><option value="11px">11</option><option value="12px" selected="">12</option>
                 <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
@@ -2204,7 +2700,7 @@
                 <label>3. 수리 방법 <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">(제목
                         수정 가능_아래항목에 제목만 입력하세요. 번호는 자동부여됩니다.)</span></label>
                 <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <input type="text" id="inRepairTitle" value="서비스 방법" style="flex:1;">
+                    <input type="text" id="inRepairTitle" placeholder="예시: 서비스 방법" style="flex:1;">
                 </div>
                 <div class="editor-container">
                     <div class="editor-toolbar">
@@ -2217,7 +2713,7 @@
                 <option value="바탕">바탕</option>
                 <option value="Arial">Arial</option>
             </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" id="fontSizeSelect" onmousedown="event.stopPropagation()">
+            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                 <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
                 <option value="10px">10</option><option value="11px">11</option><option value="12px" selected="">12</option>
                 <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
@@ -2553,7 +3049,7 @@
                 <option value="바탕">바탕</option>
                 <option value="Arial">Arial</option>
             </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" id="fontSizeSelect" onmousedown="event.stopPropagation()">
+            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                 <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
                 <option value="10px">10</option><option value="11px">11</option><option value="12px" selected>12</option>
                 <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
@@ -6275,7 +6771,7 @@ ${contentBody}
             const clearBtn = document.getElementById(clearBtnId);
             if (input && clearBtn) {
                 if (input.value.trim() !== "") {
-                    clearBtn.style.display = 'inline-block';
+                    clearBtn.style.display = 'flex';
                 } else {
                     clearBtn.style.display = 'none';
                 }
@@ -7097,6 +7593,29 @@ ${emptyFields.length > 0 ? emptyFields.map(f => `- ${f}`).join('\n') : "(없음)
                 if (chatbotPanel) chatbotPanel.classList.add('active');
                 if (btnChatbot) btnChatbot.classList.add('active');
             }
+        }
+    </script>
+    <script>
+        // AI 챗봇 대화 기록 초기화: 비우기 버튼 클릭 시 ReferenceError를 방지하고 초기 안내 상태를 복원하기 위함
+        function clearChatHistory() {
+            if (typeof chatMessages !== 'undefined' && Array.isArray(chatMessages)) {
+                chatMessages = [];
+            }
+            const history = document.getElementById('chatHistory');
+            if (!history) return;
+            history.innerHTML = `
+                <div class="chat-bubble system">
+                    대화 기록이 초기화되었습니다.<br>
+                    AI에게 수정 지시사항을 입력하거나 상단 빠른 버튼을 눌러보세요.
+                </div>
+            `;
+        }
+
+        // 엑셀 직접 선택 방어 핸들러: 현재 원격 API(KOREA_MODEL_API_URL) 기반 로딩으로 전환되어 로컬 파서가 없으므로 사용자에게 원인을 안내
+        function handleFileSelect(event) {
+            const input = event && event.target;
+            if (input) input.value = '';
+            alert('현재 버전은 서버 API를 통해 최신 모델 마스터 데이터를 자동으로 불러옵니다.\n로컬 엑셀 직접 업로드는 지원되지 않습니다.');
         }
     </script>
 </body>
