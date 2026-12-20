@@ -6,32 +6,50 @@
     <title>HTML 변환기</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <style type="text/css">
-        @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
         :root {
-            --lg-red: #c81d77;
-            --brand-purple: #7c2ae8;
-            --brand-magenta: #c81d77;
-            --brand-crimson: #e6003a;
-            /* 붉은색 계열을 대체하는 빨강-보라 135도 브랜드 그라데이션 */
-            --brand-gradient: linear-gradient(135deg, #e6003a 0%, #c81d77 48%, #7c2ae8 100%);
-            --brand-gradient-hover: linear-gradient(135deg, #cc0033 0%, #b31668 48%, #6920cf 100%);
-            --brand-glow: 0 10px 24px -6px rgba(200, 29, 119, 0.42), 0 2px 8px rgba(124, 42, 232, 0.2);
+            --bg-primary: #ffffff;
+            --bg-sidebar: #f7f7f6;
+            --bg-elevated: #ffffff;
+            --bg-subtle: #fafaf9;
+            --bg-hover: rgba(15, 23, 42, 0.045);
+            --bg-active: rgba(15, 23, 42, 0.075);
+            --text-primary: #111827;
+            --text-secondary: #334155;
+            --text-muted: #4b5563;
+            --border-primary: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.14);
+            --accent-blue: #9b3d75;
+            --accent-blue-hover: #873264;
+            --accent-blue-tint: rgba(155, 61, 117, 0.12);
+            --brand-gradient: linear-gradient(135deg, #6b52ae 0%, #9b3d75 52%, #c43b5a 100%);
+            --brand-gradient-hover: linear-gradient(135deg, #5b439c 0%, #873264 52%, #ae304d 100%);
+            --brand-glow: 0 3px 10px -2px rgba(155, 61, 117, 0.28);
+            --focus-gradient: var(--brand-gradient);
+            --focus-glow: 0 0 0 3px rgba(155, 61, 117, 0.14);
+            --lg-red: #9b3d75;
             --lg-dark-gray: #1d1d1f;
-            --lg-mid-gray: #6e6e73;
-            --lg-light-gray: #f5f5f7;
-            --apple-surface: rgba(255, 255, 255, 0.88);
-            --apple-border: rgba(0, 0, 0, 0.07);
-            --radius-lg: 22px;
-            --radius-md: 12px;
-            --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
+            --lg-mid-gray: #515154;
+            --lg-light-gray: #f7f7f6;
+            --radius-sm: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-pill: 999px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.055), 0 0 0 1px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+            --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         /* ==========================================================================
@@ -42,7 +60,7 @@
 
         /* 1) 앱 전체 기본 폰트 & 본문: Pretendard Regular (400) */
         html, body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', sans-serif;
+            font-family: var(--font-sans);
             font-weight: 400;
         }
 
@@ -52,15 +70,15 @@
         td, table td, .visual-table td,
         .desc-text, .help-text, .search-result, .tooltip,
         .modal-body, .drawer-body {
-            font-family: 'Pretendard', sans-serif;
+            font-family: var(--font-sans);
             font-weight: 400;
         }
 
         /* 2) 제목 (H1 ~ H3) : Pretendard Black (900) */
         h1, h2, h3,
         .h1, .h2, .h3 {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 3) 카드 제목, 섹션 제목, 필터 제목 : Pretendard Black (900) */
@@ -75,8 +93,8 @@
         .filter-title,
         .filter-header,
         .search-box-title {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 4) KPI 숫자 : Pretendard Black (900) */
@@ -86,8 +104,8 @@
         .stat-number,
         .kpi-card .number,
         .kpi-card .value {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 5) 메뉴명, 탭 메뉴 : Pretendard Black (900) */
@@ -99,8 +117,8 @@
         .tab-menu,
         .nav-item,
         .menu-item {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 6) 버튼 텍스트 : Pretendard Black (900) */
@@ -120,8 +138,8 @@
         .ai-action-btn-apply,
         .clear-btn,
         .cp-more-btn {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 7) 테이블 헤더 : Pretendard Black (900) */
@@ -129,8 +147,8 @@
         table th,
         .visual-table th,
         thead th {
-            font-family: 'Pretendard', sans-serif !important;
-            font-weight: 900 !important;
+            font-family: var(--font-sans) !important;
+            font-weight: 700 !important;
         }
 
         /* 8) Font Awesome 아이콘 보호: Pretendard가 아이콘 폰트를 덮어쓰지 않도록 최우선 보장 */
@@ -248,7 +266,7 @@
         }
 
         .content-service-view {
-            font-family: 'Pretendard', sans-serif;
+            font-family: var(--font-sans);
             font-size: 14px;
             line-height: 1.6;
             color: #444;
@@ -545,7 +563,7 @@
             background-color: #f0f0f2;
             margin: 0;
             padding: 20px;
-            font-family: 'Pretendard', sans-serif;
+            font-family: var(--font-sans);
             color: var(--lg-dark-gray);
         }
 
@@ -834,7 +852,7 @@
 
         .color-icon-wrapper b {
             font-size: 14px;
-            font-family: 'Pretendard', sans-serif;
+            font-family: var(--font-sans);
             font-weight: 900;
         }
 
@@ -1151,6 +1169,10 @@
             padding-top: 20px;
         }
 
+        #codeOutput::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+        }
         #codeOutput {
             width: 100%;
             height: 200px;
@@ -1972,44 +1994,42 @@
         }
 
         /* ==========================================================================
-           [Apple-Inspired Glass & Precision UI + 보라-빨강 135° 그라데이션 시스템]
+           [14notion1128.vercel.app 기반 Notion × Apple 클린 워크스페이스 디자인 시스템]
            - .content-service-view(내보내기/미리보기 본문)는 원본 로직 보호를 위해 제외
            ========================================================================== */
         body {
-            background-color: #f5f5f7;
-            background-image:
-                radial-gradient(at 8% 6%, rgba(124, 42, 232, 0.075) 0px, transparent 42%),
-                radial-gradient(at 92% 12%, rgba(230, 0, 58, 0.06) 0px, transparent 40%),
-                radial-gradient(at 50% 96%, rgba(200, 29, 119, 0.05) 0px, transparent 45%);
-            background-attachment: fixed;
-            color: var(--lg-dark-gray);
-            padding: 24px;
+            background-color: var(--bg-sidebar);
+            background-image: none;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            letter-spacing: -0.011em;
+            padding: 18px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
         .app-container {
-            gap: 22px;
+            gap: 16px;
             max-width: 2240px;
             width: 100%;
             align-items: stretch;
         }
 
-        /* macOS / iPadOS 스타일 플로팅 글래스 패널 */
+        /* Notion 워크스페이스 카드 패널 */
         .input-panel,
         .preview-panel,
         .chatbot-panel {
-            background: var(--apple-surface);
-            backdrop-filter: blur(26px) saturate(185%);
-            -webkit-backdrop-filter: blur(26px) saturate(185%);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: var(--shadow);
+            background: var(--bg-primary);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-sm);
             border-radius: var(--radius-lg);
-            padding: 28px 30px;
-            transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 26px 28px;
         }
 
-        /* 초슬림 macOS 스타일 스크롤바 */
+        /* 슬림 스크롤바 */
         .input-panel::-webkit-scrollbar,
         .preview-panel::-webkit-scrollbar,
         .chatbot-panel::-webkit-scrollbar,
@@ -2023,131 +2043,218 @@
         .chatbot-panel::-webkit-scrollbar-thumb,
         .chat-history::-webkit-scrollbar-thumb,
         .preview-frame::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.16);
-            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.16);
+            border-radius: var(--radius-pill);
         }
         .input-panel::-webkit-scrollbar-thumb:hover,
         .preview-panel::-webkit-scrollbar-thumb:hover,
         .chatbot-panel::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.28);
+            background: rgba(15, 23, 42, 0.28);
         }
 
-        /* 패널 타이틀 & 섹션 구분선 (135° 그라데이션 액센트 바) */
+        /* 패널 타이틀 & 섹션 구분선 */
         h2.panel-title {
-            position: relative;
-            border-bottom: none;
-            padding-bottom: 16px;
-            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-primary);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
             letter-spacing: -0.025em;
-            color: #1d1d1f;
-        }
-        h2.panel-title::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 2.5px;
-            border-radius: 999px;
-            background: var(--brand-gradient);
-            opacity: 0.9;
+            color: var(--text-primary);
+            font-size: 19px;
+            font-weight: 700 !important;
         }
 
-        /* 필수정보 입력 헤더 인라인 보더 대신 그라데이션 텍스트/라인 조화 */
+        /* 필수정보 입력 헤더 */
         .input-panel > div[style*="border-bottom: 2px solid var(--lg-red)"] {
-            border-bottom: 1px solid rgba(200, 29, 119, 0.22) !important;
+            border-bottom: 1px solid var(--border-primary) !important;
         }
         .input-panel h3[style*="color: var(--lg-red)"] {
-            background: var(--brand-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
+            color: var(--text-primary) !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.015em;
         }
 
-        /* 폼 입력창 & 라벨: Apple 스타일 정교한 포커스 링 */
+        /* 폼 입력창 & 라벨 (가독성 강화 + 포커스 시 보라-빨강 135° 그라데이션) */
         .form-group label {
-            color: #1d1d1f;
+            color: var(--text-primary);
             font-size: 13.5px;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: -0.01em;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
         .form-group input[type="text"],
         .chat-config-row input,
         .chat-config-row select {
-            background: rgba(242, 242, 247, 0.78);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-radius: 12px;
-            padding: 12px 14px;
-            color: #1d1d1f;
-            transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+            border: 1.5px solid rgba(15, 23, 42, 0.12);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text-primary);
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+        }
+        .form-group input[type="text"]::placeholder,
+        .chat-input-wrapper textarea::placeholder,
+        .editor-content-textarea:empty:before {
+            color: #6b7280;
+            opacity: 1;
         }
         .form-group input[type="text"]:hover {
-            background: rgba(242, 242, 247, 0.98);
+            border-color: rgba(15, 23, 42, 0.24);
         }
         .form-group input[type="text"]:focus,
         .chat-config-row input:focus,
-        .chat-config-row select:focus {
-            background: #ffffff;
-            border-color: var(--brand-magenta);
-            box-shadow: 0 0 0 4px rgba(200, 29, 119, 0.14);
-            outline: none;
+        .chat-config-row select:focus,
+        .editor-toolbar select:focus,
+        .ed-toolbar-h:focus,
+        .ed-toolbar-w:focus {
+            border: 1.5px solid transparent !important;
+            background: linear-gradient(#ffffff, #ffffff) padding-box, var(--focus-gradient) border-box !important;
+            box-shadow: var(--focus-glow) !important;
+            outline: none !important;
         }
 
-        /* 에디터 컨테이너 & 프로스티드 툴바 */
+        /* 리치 에디터 & 첨부 이미지 스타일 툴바 (화이트 카드 + 보더리스 아이콘 + 둥근 필 드롭다운) */
         .editor-container {
-            border: 1px solid var(--apple-border);
-            border-radius: 16px;
+            border: 1.5px solid rgba(15, 23, 42, 0.12);
+            border-radius: 12px;
             background: #ffffff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
-            transition: border-color 0.2s, box-shadow 0.2s;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
         .editor-container:focus-within {
-            border-color: rgba(200, 29, 119, 0.45);
-            box-shadow: 0 0 0 3px rgba(200, 29, 119, 0.1);
+            border: 1.5px solid transparent;
+            background: linear-gradient(#ffffff, #ffffff) padding-box, var(--focus-gradient) border-box;
+            box-shadow: var(--focus-glow);
         }
         .editor-toolbar {
-            background: rgba(245, 245, 247, 0.85);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            background: #ffffff;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
             padding: 10px 12px;
             gap: 6px;
         }
         .editor-toolbar button,
-        .custom-file-upload,
-        .editor-toolbar select,
+        .custom-file-upload {
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #1f2937;
+            font-weight: 600;
+            box-shadow: none;
+            height: 32px;
+            padding: 0 9px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .editor-toolbar select {
+            border-radius: 10px;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: #ffffff;
+            color: #111827;
+            font-size: 13px;
+            font-weight: 500;
+            height: 32px;
+            padding: 0 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
         .color-tool-split {
             border-radius: 8px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: rgba(255, 255, 255, 0.92);
-            color: #1d1d1f;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            background: #ffffff;
+            height: 32px;
         }
         .editor-toolbar button:hover,
         .custom-file-upload:hover {
+            background: rgba(15, 23, 42, 0.055);
+            border-color: transparent;
+            color: #111827;
+        }
+        .toolbar-divider {
+            background: rgba(15, 23, 42, 0.1);
+            height: 18px;
+            margin: 0 2px;
+        }
+        .toolbar-size-group {
+            background: #f9fafb;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-radius: 10px;
+            height: 32px;
+            padding: 0 8px;
+        }
+        .toolbar-label {
+            color: #374151;
+            font-weight: 600;
+        }
+        .ed-toolbar-h,
+        .ed-toolbar-w {
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            border-radius: 6px;
             background: #ffffff;
-            border-color: rgba(200, 29, 119, 0.35);
-            color: var(--brand-magenta);
-            transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+            color: #111827;
+            font-weight: 500;
+            font-family: var(--font-sans);
+        }
+        .editor-content-textarea,
+        .editor-content-view {
+            color: #111827;
+            font-size: 14.5px;
+            line-height: 1.65;
+            min-height: clamp(76px, 11vh, 115px);
+            max-height: 45vh;
+            padding: 12px 14px;
+            background: #ffffff;
+        }
+
+        /* 도형/색상/테두리 선택 팝업 (14notion1128 포포버 스타일) */
+        .color-picker-popup,
+        .border-picker-popup {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 14px;
+        }
+        .cp-section-title {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--border-primary);
+        }
+        .cp-cell {
+            border-radius: 4px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+        .cp-cell:hover {
+            transform: scale(1.18);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px var(--accent-blue-tint);
+        }
+        .cp-more-btn {
+            border-radius: 6px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .cp-more-btn:hover {
+            background: var(--bg-hover);
+            color: var(--accent-blue);
         }
 
         /* 동적 섹션 카드 */
         .dynamic-section {
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(0, 0, 0, 0.07);
-            border-radius: 18px;
-            padding: 22px;
-            box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.05);
-            transition: box-shadow 0.25s, border-color 0.25s;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
         .dynamic-section:hover {
-            border-color: rgba(200, 29, 119, 0.18);
-            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+            border-color: var(--border-strong);
         }
 
-        /* 135° 보라-빨강 그라데이션 CTA & 버튼 시스템 */
+        /* 버튼 시스템 (14notion1128 #0071e3 CTA + 클린 세컨더리) */
         .btn-primary,
         .btn-convert,
         .chat-send-btn,
@@ -2156,229 +2263,240 @@
             color: #ffffff !important;
             border: none;
             box-shadow: var(--brand-glow);
-            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, filter 0.2s;
+            transition: filter 0.15s, box-shadow 0.15s, transform 0.1s;
         }
         .btn-primary:hover,
         .btn-convert:hover,
         .chat-send-btn:hover {
             background: var(--brand-gradient-hover) !important;
-            transform: translateY(-1.5px);
-            box-shadow: 0 14px 28px -6px rgba(200, 29, 119, 0.48), 0 4px 10px rgba(124, 42, 232, 0.25);
+            box-shadow: 0 5px 14px -2px rgba(155, 61, 117, 0.34);
             opacity: 1;
         }
         .btn-primary:active,
         .btn-convert:active,
         .chat-send-btn:active {
-            transform: translateY(0) scale(0.985);
+            transform: scale(0.985);
         }
         .btn-convert {
-            border-radius: 14px;
-            padding: 16px 20px;
-            font-size: 16px;
-            letter-spacing: -0.015em;
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            font-size: 15px;
+            font-weight: 600 !important;
         }
         .btn-primary {
-            border-radius: 11px;
-            padding: 10px 18px;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            font-weight: 600 !important;
         }
-
         .btn-secondary {
-            background: rgba(242, 242, 247, 0.92);
-            color: #1d1d1f;
-            border: 1px solid rgba(0, 0, 0, 0.07);
-            border-radius: 11px;
-            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 500 !important;
+            transition: background-color 0.15s, border-color 0.15s;
         }
         .btn-secondary:hover {
-            background: #e8e8ed;
-            border-color: rgba(0, 0, 0, 0.12);
+            background: var(--bg-hover);
         }
 
         .btn-add-section {
-            border: 1.5px dashed rgba(124, 42, 232, 0.35);
-            background: rgba(124, 42, 232, 0.03);
-            color: #5e35b1;
-            border-radius: 14px;
-            padding: 14px;
+            border: 1px dashed var(--border-strong);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500 !important;
         }
         .btn-add-section:hover {
-            background: rgba(200, 29, 119, 0.06);
-            border-color: var(--brand-magenta);
-            color: var(--brand-magenta);
+            background: var(--bg-hover);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
         }
 
+        /* 삭제/경고 버튼 (14notion1128 High Priority 필 팔레트) */
         .btn-remove-section {
-            background: rgba(200, 29, 119, 0.08);
-            color: var(--brand-magenta);
-            border: 1px solid rgba(200, 29, 119, 0.2);
-            border-radius: 10px;
+            background: #ffebe9;
+            color: #a61b1b;
+            border: 1px solid rgba(166, 27, 27, 0.15);
+            border-radius: 8px;
         }
         .btn-remove-section:hover {
-            background: var(--brand-gradient);
+            background: #e14b42;
             color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 4px 12px rgba(200, 29, 119, 0.3);
+            transform: scale(1.05);
         }
 
-        /* 언어 토글 세그먼트 컨트롤 (Apple Pill Style) */
+        /* 언어 토글 (Notion 뷰 탭 스타일) */
         .lang-btn-group {
-            background: rgba(118, 118, 128, 0.12);
-            border: none;
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border-primary);
             padding: 3px;
-            border-radius: 999px;
+            border-radius: var(--radius-sm);
         }
         .lang-btn {
-            border-radius: 999px;
-            padding: 6px 16px;
-            color: #3a3a3c;
+            border-radius: 6px;
+            padding: 5px 14px;
+            color: var(--text-secondary);
+            font-weight: 600 !important;
         }
 
         /* 미리보기 프레임 & 코드 출력창 */
         .preview-frame {
-            border: 1px solid rgba(0, 0, 0, 0.07);
-            border-radius: 16px;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
         }
         #codeOutput {
-            background: #1c1c1e;
+            background: #141415;
             color: #f5f5f7;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
             padding: 14px;
+            font-family: var(--font-mono);
             box-sizing: border-box;
         }
         .copy-btn {
-            background: #1d1d1f;
-            border-radius: 9px;
-            padding: 7px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            transition: all 0.2s;
+            background: var(--text-primary);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 600 !important;
+            transition: background-color 0.15s;
         }
         .copy-btn:hover {
             background: var(--brand-gradient);
-            box-shadow: 0 4px 12px rgba(200, 29, 119, 0.28);
         }
 
-        /* AI 챗봇 패널 리디자인 */
+        /* AI 챗봇 패널 (Notion AI 스타일) */
+        .chat-config-box {
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+        }
         .chat-history {
-            background: rgba(248, 248, 250, 0.85);
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
         }
         .chat-bubble {
-            border-radius: 16px;
-            padding: 11px 15px;
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            font-size: 14px;
         }
         .chat-bubble.user {
             background: var(--brand-gradient);
             color: #ffffff;
             border-bottom-right-radius: 4px;
-            box-shadow: 0 6px 16px -4px rgba(200, 29, 119, 0.35);
         }
         .chat-bubble.ai {
-            background: #ffffff;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
             border-bottom-left-radius: 4px;
         }
         .chat-bubble.system {
-            background: rgba(124, 42, 232, 0.06);
-            color: #4a237a;
-            border: 1px solid rgba(124, 42, 232, 0.14);
-            border-radius: 12px;
+            background: rgba(155, 61, 117, 0.08);
+            color: #7c2d5e;
+            border: 1px solid rgba(155, 61, 117, 0.18);
+            border-radius: var(--radius-sm);
         }
         .chat-quick-btn {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-radius: 999px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-pill);
             padding: 6px 12px;
-            font-weight: 600;
-            color: #1d1d1f;
+            font-size: 12.5px;
+            font-weight: 500 !important;
+            color: var(--text-secondary);
         }
         .chat-quick-btn:hover {
-            border-color: var(--brand-magenta);
-            color: var(--brand-magenta);
-            background: rgba(200, 29, 119, 0.07);
-            transform: translateY(-1px);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(155, 61, 117, 0.08);
         }
         .chat-input-wrapper {
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 16px;
-            padding: 8px 8px 8px 14px;
-            background: #ffffff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-            transition: border-color 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 8px 8px 8px 12px;
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
         .chat-input-wrapper:focus-within {
-            border-color: var(--brand-magenta);
-            box-shadow: 0 0 0 4px rgba(200, 29, 119, 0.12);
+            border: 1.5px solid transparent;
+            background: linear-gradient(#ffffff, #ffffff) padding-box, var(--focus-gradient) border-box;
+            box-shadow: var(--focus-glow);
         }
         .chat-send-btn {
-            border-radius: 12px;
-            width: 44px;
-            height: 44px;
+            border-radius: var(--radius-sm);
+            width: 40px;
+            height: 40px;
         }
         .diff-box.diff-after {
-            background: rgba(200, 29, 119, 0.05);
-            border-left: 3px solid var(--brand-magenta);
+            background: rgba(155, 61, 117, 0.08);
+            border-left: 3px solid var(--accent-blue);
         }
         .diff-label.label-after {
-            background: rgba(200, 29, 119, 0.12);
-            color: var(--brand-magenta);
+            background: rgba(155, 61, 117, 0.14);
+            color: #7c2d5e;
         }
 
-        /* 모달 & 오버레이 (Apple Sheet / Frosted Glass) */
+        /* 모달 & 오버레이 */
         .modal,
         .chat-config-overlay {
-            background-color: rgba(18, 18, 22, 0.36);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background-color: rgba(15, 23, 42, 0.32);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
         .modal-content,
         .chat-config-overlay-content {
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            border-radius: 24px;
-            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.24);
-            animation: chatConfigModalShow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            animation: chatConfigModalShow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .modal-content h2[style*="border-bottom: 2px solid var(--lg-red)"] {
-            border-bottom: 2px solid rgba(200, 29, 119, 0.25) !important;
+            border-bottom: 1px solid var(--border-primary) !important;
         }
         .close-modal {
-            font-size: 24px;
-            color: #8e8e93;
-            width: 34px;
-            height: 34px;
+            font-size: 22px;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
+            border-radius: 6px;
             float: right;
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.15s, color 0.15s;
         }
         .close-modal:hover {
-            background: rgba(0, 0, 0, 0.06);
-            color: #1d1d1f;
+            background: var(--bg-hover);
+            color: var(--text-primary);
         }
 
-        /* 입력창 초기화(×) 버튼 중앙 정렬 및 애플 스타일 폴리싱 */
+        /* 입력창 초기화(×) 버튼 */
         .clear-btn {
-            right: 11px;
-            width: 22px;
-            height: 22px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
             padding: 0;
             margin: 0;
             box-sizing: border-box;
-            background: rgba(142, 142, 147, 0.72);
+            background: rgba(134, 134, 139, 0.72);
             align-items: center;
             justify-content: center;
             text-align: center;
             line-height: 1;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
-            transition: background 0.2s, transform 0.15s;
+            transition: background 0.15s, transform 0.15s;
         }
         .clear-btn:hover {
             background: var(--brand-gradient);
@@ -2387,53 +2505,51 @@
 
         /* 로딩 스피너 */
         #loadingOverlay {
-            background: rgba(245, 245, 247, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
         .spinner {
-            border: 3.5px solid rgba(124, 42, 232, 0.14);
-            border-top-color: #e6003a;
-            border-right-color: #7c2ae8;
+            border: 3px solid rgba(155, 61, 117, 0.15);
+            border-top-color: var(--accent-blue);
         }
 
-        /* 모바일 반응형 탭 & 터치 최적화 (Apple Tab Bar + Safe Area) */
+        /* 모바일 반응형 탭 바 */
         .mobile-tabs {
-            background: rgba(255, 255, 255, 0.86);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-primary);
             padding: 6px 12px;
             padding-top: max(6px, env(safe-area-inset-top));
             gap: 6px;
         }
         .mobile-tabs button {
-            position: relative;
             min-height: 44px;
-            border-radius: 12px;
+            border-radius: var(--radius-sm);
             border-bottom: none;
-            color: #6e6e73;
-            font-size: 15px;
-            transition: color 0.2s, background 0.2s;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            font-weight: 600 !important;
+            transition: color 0.15s, background-color 0.15s;
         }
         .mobile-tabs button.active {
             color: #ffffff;
             background: var(--brand-gradient);
-            box-shadow: 0 4px 14px -4px rgba(200, 29, 119, 0.45);
+            box-shadow: 0 1px 3px rgba(155, 61, 117, 0.25);
         }
 
         @media screen and (max-width: 768px) {
             body {
                 padding: 0;
-                background: #f5f5f7;
+                background: var(--bg-primary);
                 padding-bottom: env(safe-area-inset-bottom);
             }
             .input-panel,
             .preview-panel,
             .chatbot-panel {
                 border-radius: 0;
-                border-left: none;
-                border-right: none;
+                border: none;
                 box-shadow: none;
                 padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
             }
@@ -2441,7 +2557,7 @@
             .chat-input-wrapper textarea,
             .chat-config-row input,
             .chat-config-row select {
-                font-size: 16px; /* iOS Safari 입력창 자동 확대 방지 */
+                font-size: 16px;
             }
             .editor-toolbar button,
             .custom-file-upload,
@@ -2455,6 +2571,164 @@
                 bottom: max(12px, env(safe-area-inset-bottom));
                 z-index: 100;
             }
+        }
+
+        /* 필수 입력 별표(*) 스타일 */
+        .req-star {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-right: 4px;
+            display: inline-block;
+        }
+
+        /* 첨부 이미지 형식의 2단 리본 편집도구 (.editor-toolbar) */
+        .editor-toolbar {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding: 0;
+            background: #f7f6f3;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+        }
+        .toolbar-row-primary {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 8px;
+            background: #f7f6f3;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+        }
+        .toolbar-row-ribbon {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2px;
+            padding: 2px 8px;
+            background: #f3f1ec;
+        }
+        .toolbar-row-primary button {
+            height: 26px;
+            padding: 0 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1f2937;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+        .toolbar-ribbon-btn {
+            height: auto !important;
+            min-height: 32px;
+            padding: 2px 5px !important;
+            display: inline-flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 2px !important;
+            border-radius: 8px !important;
+            color: #374151 !important;
+            font-weight: 500 !important;
+        }
+        .toolbar-ribbon-btn i {
+            font-size: 14px;
+            color: #1f2937;
+        }
+        .toolbar-ribbon-btn span {
+            font-size: 11px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .toolbar-ribbon-btn:hover {
+            background: rgba(15, 23, 42, 0.055) !important;
+            color: #111827 !important;
+        }
+        .toolbar-ribbon-split {
+            display: inline-flex;
+            align-items: stretch;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .toolbar-ribbon-split:hover {
+            background: rgba(15, 23, 42, 0.04);
+            border-color: rgba(15, 23, 42, 0.08);
+        }
+        .toolbar-ribbon-split .color-btn-main {
+            background: transparent !important;
+            border: none !important;
+            padding: 2px 5px !important;
+            min-height: 32px;
+            height: auto !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .toolbar-ribbon-split .color-btn-arrow {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 5px !important;
+            height: auto !important;
+            color: #6b7280;
+        }
+        .toolbar-ribbon-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(15, 23, 42, 0.09);
+            margin: 0 2px;
+        }
+        .toolbar-row-primary .font-family-select {
+            width: auto !important;
+            min-width: 100px;
+            height: 26px;
+            padding: 0 6px;
+            font-size: 12.5px;
+            border-radius: 7px;
+        }
+        .toolbar-row-primary .font-size-select {
+            width: auto !important;
+            min-width: 58px;
+            height: 26px;
+            padding: 0 6px;
+            font-size: 12.5px;
+            border-radius: 7px;
+        }
+        .toolbar-row-primary .color-tool-split {
+            height: 26px;
+            border-radius: 7px;
+        }
+        .toolbar-row-ribbon .toolbar-size-group {
+            height: 26px;
+            padding: 0 6px;
+            border-radius: 7px;
+        }
+        /* HTML 뷰어 버튼도 차분한 보라-빨강 135° 그라데이션으로 통일 */
+        #btnHtmlViewer {
+            background: var(--brand-gradient) !important;
+            box-shadow: var(--brand-glow) !important;
+            border: none !important;
+            border-radius: 7px !important;
+        }
+        #btnHtmlViewer:hover {
+            background: var(--brand-gradient-hover) !important;
+        }
+        /* 에디터 목록(ul/ol)이 오른쪽으로 밀리지 않고 현재 커서 위치에서 바로 시작하도록 설정 */
+        .editor-content-view ul,
+        .editor-content-view ol,
+        .editor-content-textarea ul,
+        .editor-content-textarea ol {
+            padding-left: 0 !important;
+            margin: 4px 0;
+            list-style-position: inside;
         }
     </style>
 </head>
@@ -2483,22 +2757,22 @@
                         <button type="button" id="btnLangKo" class="lang-btn active">한국</button>
                     </div>
                 </div>
-                <span style="font-size: 11px; color: #999; font-weight: normal;">Created by n.y.h V2.11</span>
+                <span style="font-size: 11.5px; color: #4b5563; font-weight: 500;">CC&S기술솔루션 VER.261220</span>
             </h2>
             <p style="font-size: 12px; color: #666; margin-bottom: 20px;">
                 표 작성방법 : 엑셀 표를 복사해서 붙여넣기를 하거나, 표 입력창을 선택하여 직접 내용을 작성해도 됩니다.
             </p>
 
             <div style="margin-bottom: 20px; border-bottom: 2px solid var(--lg-red); padding-bottom: 10px;">
-                <h3 style="color: var(--lg-red); margin: 0; font-size: 18px;">필수정보 입력</h3>
+                <h3 style="color: var(--lg-red); margin: 0; font-size: 18px;"><span class="req-star">*</span>필수정보 입력</h3>
             </div>
             <div class="form-group">
-                <label>제목</label>
+                <label><span class="req-star">*</span>제목</label>
                 <input type="text" id="inTitle" placeholder="예: 드럼 세탁기 LE9 에러 발생 시 조치방법">
             </div>
 
             <div class="form-group">
-                <label>제품군</label>
+                <label><span class="req-star">*</span>제품군</label>
                 <div style="display: flex; gap: 10px;">
                     <div class="input-wrap">
                         <input type="text" id="inProductFamily" placeholder="예: 세탁기 (선택 버튼을 사용하세요)" readonly="" style="background-color: #f9f9f9; cursor: pointer; padding-right: 35px;" onclick="openProductModal()" oninput="toggleClearBtn('inProductFamily', 'clearProduct')">
@@ -2509,7 +2783,7 @@
             </div>
 
             <div class="form-group">
-                <label>적용 모델 <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">(*수동으로
+                <label><span class="req-star">*</span>적용 모델 <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">(*수동으로
                         모델명을 입력할 경우 모델명 사이 반드시 ","을 사용하여 구분하세요.)</span></label>
                 <div style="display: flex; gap: 10px;">
                     <div class="input-wrap">
@@ -2521,12 +2795,12 @@
             </div>
 
             <div class="form-group">
-                <label>대상 제번</label>
+                <label><span class="req-star">*</span>대상 제번</label>
                 <input type="text" id="inTargetSerial" placeholder="예: ALL">
             </div>
 
             <div class="form-group">
-                <label>조치 방법 (요약)</label>
+                <label><span class="req-star">*</span>조치 방법 (요약)</label>
                 <div class="editor-container">
                     <div class="editor-toolbar">
             <select onchange="changeFontFamily(this)" class="font-family-select" onmousedown="event.stopPropagation()">
@@ -2765,8 +3039,8 @@
         <div class="preview-panel" id="previewPanel">
             <h2 class="panel-title notranslate">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-language" style="color: #666; font-size: 14px;"></i>
-                    <span>기기 미리보기</span>
+
+                    <span>미리보기</span>
                     <div id="google_translate_element"></div>
                 </div>
                 <div style="display: flex; gap: 8px; margin-left: auto;">
@@ -2843,7 +3117,7 @@
                 </select>
                         </div>
                         <button class="btn-primary" onclick="testChatApiConnection()" style="padding: 6px 12px; font-size: 12px; width: 100%; margin-top: 5px;">연동 테스트</button>
-                        <button class="btn-secondary" onclick="deleteChatApiKey()" style="padding: 6px 12px; font-size: 12px; width: 100%; background: #fff0f0; color: var(--lg-red); border-color: #ffcccc; margin-top: 5px;">API
+                        <button class="btn-secondary" onclick="deleteChatApiKey()" style="padding: 6px 12px; font-size: 12px; width: 100%; background: #ffebe9; color: #a61b1b; border-color: rgba(166, 27, 27, 0.2); margin-top: 5px;">API
                             Key 삭제</button>
                     </div>
                 </div>
@@ -2877,7 +3151,7 @@
                 <button class="btn-secondary" onclick="loadCurrentEditorToInput()" style="flex: 1; padding: 8px; font-size: 12px; height: auto;">
                     📥 에디터 글 가져오기
                 </button>
-                <button class="btn-secondary" onclick="clearChatHistory()" style="flex: 0.4; padding: 8px; font-size: 12px; height: auto; background: #fff0f0; color: var(--lg-red); border-color: #ffcccc;">
+                <button class="btn-secondary" onclick="clearChatHistory()" style="flex: 0.4; padding: 8px; font-size: 12px; height: auto; background: #ffebe9; color: #a61b1b; border-color: rgba(166, 27, 27, 0.2);">
                     비우기
                 </button>
             </div>
@@ -3040,49 +3314,57 @@
         });
 
         const TOOLBAR_HTML = `
-            <select onchange="changeFontFamily(this)" class="font-family-select" onmousedown="event.stopPropagation()">
-                <option value="'Pretendard', sans-serif" selected>프리텐다드</option>
-                <option value="'LG Smart UI Regular', 'LG Smart UI', '맑은 고딕'">LG 스마트체</option>
-                <option value="맑은 고딕">맑은 고딕</option>
-                <option value="돋움">돋움</option>
-                <option value="굴림">굴림</option>
-                <option value="바탕">바탕</option>
-                <option value="Arial">Arial</option>
-            </select>
-            <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
-                <option value="6px">6</option><option value="8px">8</option><option value="9px">9</option>
-                <option value="10px">10</option><option value="11px">11</option><option value="12px" selected>12</option>
-                <option value="14px">14</option><option value="16px">16</option><option value="18px">18</option>
-                <option value="20px">20</option><option value="22px">22</option><option value="24px">24</option>
-                <option value="26px">26</option><option value="28px">28</option><option value="36px">36</option>
-                <option value="48px">48</option>
-            </select>
-            <button onclick="stepFontSize(1)" class="btn-font-step" onmousedown="event.preventDefault()">가<span>+</span></button>
-            <button onclick="stepFontSize(-1)" class="btn-font-step" onmousedown="event.preventDefault()">가<span>-</span></button>
-            <div class="color-tool-split">
-                <button class="color-btn-main" onclick="applyLastColor('foreColor', event)" onmousedown="event.preventDefault()"><div class="color-icon-wrapper"><b>가</b><div class="color-bar" style="background-color: red;"></div></div></button>
-                <button class="color-btn-arrow" onclick="openColorTool('foreColor', event)" onmousedown="event.preventDefault()"><i class="fas fa-caret-down"></i></button>
+            <div class="toolbar-row-primary">
+                <button onclick="insertFormat('bold')" onmousedown="event.preventDefault()" title="굵게"><span style="font-weight:800;">B</span></button>
+                <button onclick="insertFormat('italic')" onmousedown="event.preventDefault()" title="기울임"><span style="font-style:italic; font-family:serif;">I</span></button>
+                <button onclick="insertFormat('insertUnorderedList')" onmousedown="event.preventDefault()" title="글머리 기호 목록">• 목록</button>
+                <button onclick="insertFormat('insertOrderedList')" onmousedown="event.preventDefault()" title="번호 매기기 목록">1. 번호</button>
+                <button onclick="openTableModal(event)" onmousedown="event.preventDefault()" title="표 삽입"><i class="fas fa-table" style="font-size:12px;"></i> 표 삽입</button>
+                <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
+                    <option value="6px">6px</option><option value="8px">8px</option><option value="9px">9px</option>
+                    <option value="10px">10px</option><option value="11px">11px</option><option value="12px" selected>12px (기본)</option>
+                    <option value="14px">14px</option><option value="16px">16px</option><option value="18px">18px</option>
+                    <option value="20px">20px</option><option value="22px">22px</option><option value="24px">24px</option>
+                    <option value="26px">26px</option><option value="28px">28px</option><option value="36px">36px</option>
+                    <option value="48px">48px</option>
+                </select>
+                <select onchange="changeFontFamily(this)" class="font-family-select" onmousedown="event.stopPropagation()">
+                    <option value="'Pretendard', sans-serif" selected>Pretendard (프리텐다드)</option>
+                    <option value="'LG Smart UI Regular', 'LG Smart UI', '맑은 고딕'">LG 스마트체</option>
+                    <option value="맑은 고딕">맑은 고딕</option>
+                    <option value="돋움">돋움</option>
+                    <option value="굴림">굴림</option>
+                    <option value="바탕">바탕</option>
+                    <option value="Arial">Arial</option>
+                </select>
+                <button onclick="stepFontSize(1)" class="btn-font-step" onmousedown="event.preventDefault()" title="글자 크게">가<span>+</span></button>
+                <button onclick="stepFontSize(-1)" class="btn-font-step" onmousedown="event.preventDefault()" title="글자 작게">가<span>-</span></button>
+                <div class="color-tool-split" title="글자 색상">
+                    <button class="color-btn-main" onclick="applyLastColor('foreColor', event)" onmousedown="event.preventDefault()"><div class="color-icon-wrapper"><b>가</b><div class="color-bar" style="background-color: red;"></div></div></button>
+                    <button class="color-btn-arrow" onclick="openColorTool('foreColor', event)" onmousedown="event.preventDefault()"><i class="fas fa-caret-down"></i></button>
+                </div>
             </div>
-            <button onclick="insertFormat('bold')" onmousedown="event.preventDefault()"><i class="fas fa-bold"></i></button>
-            <button onclick="insertFormat('italic')" onmousedown="event.preventDefault()"><i class="fas fa-italic"></i></button>
-            <button onclick="applyAlignment('left')" onmousedown="event.preventDefault()" title="왼쪽 정렬"><i class="fas fa-align-left"></i></button>
-            <button onclick="applyAlignment('center')" onmousedown="event.preventDefault()" title="가운데 정렬"><i class="fas fa-align-center"></i></button>
-            <button onclick="applyAlignment('right')" onmousedown="event.preventDefault()" title="오른쪽 정렬"><i class="fas fa-align-right"></i></button>
-            <button onclick="applyAlignment('justify')" onmousedown="event.preventDefault()" title="양쪽 정렬"><i class="fas fa-align-justify"></i></button>
-            <button onclick="insertFormat('insertUnorderedList')" onmousedown="event.preventDefault()"><i class="fas fa-list-ul"></i></button>
-            <button onclick="insertFormat('insertOrderedList')" onmousedown="event.preventDefault()"><i class="fas fa-list-ol"></i></button>
-            <button onclick="openTableModal(event)" onmousedown="event.preventDefault()"><i class="fas fa-table"></i></button>
-            <div class="color-tool-split" title="도형 테두리(윤곽선) 편집">
-                <button class="color-btn-main" onclick="applyLastBorder(event)" onmousedown="event.preventDefault()"><div class="color-icon-wrapper"><i class="fas fa-border-all" style="font-size:12px; color:#555;"></i><div class="border-bar" style="background-color: #333;"></div></div></button>
-                <button class="color-btn-arrow" onclick="openBorderTool(event)" onmousedown="event.preventDefault()"><i class="fas fa-caret-down"></i></button>
-            </div>
-            <div class="toolbar-divider"></div>
-            <div class="toolbar-size-group">
-                <span class="toolbar-label">크기:</span>
-                <i class="fas fa-arrows-alt-v" style="font-size:10px; color:#aaa;"></i>
-                <input type="number" class="ed-toolbar-h" placeholder="높이" step="2" title="높이(px)" oninput="applyManualSizeToElement(this, 'height')" onmousedown="event.stopPropagation()">
-                <i class="fas fa-arrows-alt-h" style="font-size:10px; color:#aaa;"></i>
-                <input type="number" class="ed-toolbar-w" placeholder="너비" step="2" title="너비(px)" oninput="applyManualSizeToElement(this, 'width')" onmousedown="event.stopPropagation()">
+            <div class="toolbar-row-ribbon">
+                <button class="toolbar-ribbon-btn" onclick="applyAlignment('left')" onmousedown="event.preventDefault()" title="왼쪽 정렬"><i class="fas fa-align-left"></i><span>왼쪽 맞춤</span></button>
+                <button class="toolbar-ribbon-btn" onclick="applyAlignment('center')" onmousedown="event.preventDefault()" title="가운데 정렬"><i class="fas fa-align-center"></i><span>가운데 맞춤</span></button>
+                <button class="toolbar-ribbon-btn" onclick="applyAlignment('right')" onmousedown="event.preventDefault()" title="오른쪽 정렬"><i class="fas fa-align-right"></i><span>오른쪽 맞춤</span></button>
+                <button class="toolbar-ribbon-btn" onclick="applyAlignment('justify')" onmousedown="event.preventDefault()" title="양쪽 정렬"><i class="fas fa-align-justify"></i><span>양쪽 맞춤</span></button>
+                <div class="toolbar-ribbon-divider"></div>
+                <div class="toolbar-ribbon-split" title="도형 테두리(윤곽선) 편집">
+                    <button class="color-btn-main" onclick="applyLastBorder(event)" onmousedown="event.preventDefault()">
+                        <div class="color-icon-wrapper"><i class="fas fa-border-all" style="font-size:14px; color:#1f2937;"></i><div class="border-bar" style="background-color: #333; margin-top:2px;"></div></div>
+                        <span style="font-size:11px; color:#374151; font-weight:500;">테두리</span>
+                    </button>
+                    <button class="color-btn-arrow" onclick="openBorderTool(event)" onmousedown="event.preventDefault()"><i class="fas fa-caret-down"></i></button>
+                </div>
+                <div class="toolbar-ribbon-divider"></div>
+                <div class="toolbar-size-group">
+                    <span class="toolbar-label">크기:</span>
+                    <i class="fas fa-arrows-alt-v" style="font-size:10px; color:#6b7280;"></i>
+                    <input type="number" class="ed-toolbar-h" placeholder="높이" step="2" title="높이(px)" oninput="applyManualSizeToElement(this, 'height')" onmousedown="event.stopPropagation()">
+                    <i class="fas fa-arrows-alt-h" style="font-size:10px; color:#6b7280;"></i>
+                    <input type="number" class="ed-toolbar-w" placeholder="너비" step="2" title="너비(px)" oninput="applyManualSizeToElement(this, 'width')" onmousedown="event.stopPropagation()">
+                </div>
             </div>
         `;
 
@@ -4522,7 +4804,7 @@ blockquote, body, button, code, dd, div, dl, dt, fieldset, form, h1, h2, h3, h4,
 .mt-1{margin-top:20px!important}
 caption{overflow:hidden;width:1px;height:1px;margin:0;padding:0;font-size:1px;text-indent:-9999px}
 .ir-hidden{position:absolute;margin:-1px;width:1px;height:1px;padding:0;border:0;white-space:nowrap;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)}
-.content-service-view{font-family:'Pretendard',sans-serif;font-size:14px;line-height:1.6}
+.content-service-view{font-family:'Pretendard',sans-serif;font-size:14px;line-height:1.6;padding:12px 16px;box-sizing:border-box}
 .content-service-view .lg-red{color:#ec455a!important}
 .content-service-view .c-gray{color:#999!important}
 .content-service-view strong{font-weight:600}
