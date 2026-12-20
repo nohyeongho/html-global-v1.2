@@ -1247,25 +1247,32 @@
 
         .mobile-tabs {
             display: none;
-            background: white;
-            border-bottom: 2px solid #eee;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 5px 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-primary);
+            padding: 4px 10px;
+            padding-top: max(4px, env(safe-area-inset-top));
+            gap: 4px;
         }
 
+        @media screen and (max-width: 768px) {
+            .mobile-tabs {
+                display: flex !important;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
         .mobile-tabs button {
-            flex: 1;
-            padding: 12px;
-            background: none;
-            border: none;
-            border-bottom: 3px solid transparent;
-            font-weight: 600;
-            color: #717171;
-            font-size: 15px;
-            cursor: pointer;
+            flex: 1 1 0;
+            min-height: 34px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border-bottom: none;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 600 !important;
+            transition: color 0.15s, background-color 0.15s;
         }
 
         .mobile-tabs button.active {
@@ -1318,60 +1325,106 @@
         @media screen and (max-width: 768px) {
             body {
                 padding: 0;
-                background-color: #fff;
+                background: var(--bg-primary);
+                line-height: 1.45;
+                padding-bottom: env(safe-area-inset-bottom);
             }
-
-            .mobile-tabs {
-                display: flex;
-            }
-
-            .app-container {
-                margin: 0;
-            }
-
-
             .input-panel,
             .preview-panel,
             .chatbot-panel {
-                border-radius: 0;
-                box-shadow: none;
-                padding: 15px;
                 display: none;
-
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+                padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
             }
-
             .input-panel.active,
             .preview-panel.active,
             .chatbot-panel.active {
                 display: flex;
                 flex-direction: column;
             }
-
-            .editor-toolbar button {
-                padding: 10px 15px;
-
-                font-size: 15px;
+            h2.panel-title {
+                font-size: 16px !important;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+                gap: 6px 10px;
             }
-
-            .btn-remove-section {
-                width: 44px;
-                height: 44px;
+            .form-group {
+                margin-bottom: 10px;
             }
-
-            .modal-content {
-                width: 95%;
-                margin: 10% auto;
-                padding: 15px;
+            .form-group label {
+                margin-bottom: 4px;
+                font-size: 13px;
             }
-
-            .table-controls {
-                flex-wrap: wrap;
+            .form-group input[type="text"],
+            .chat-input-wrapper textarea,
+            .chat-config-row input,
+            .chat-config-row select {
+                font-size: 16px;
+                padding: 8px 10px;
             }
-
+            /* 모바일 편집도구 슬림화 (기존 44px 강제 높이 해제) */
+            .toolbar-row-primary {
+                padding: 3px 6px;
+                gap: 2px;
+            }
+            .toolbar-row-ribbon {
+                padding: 2px 6px;
+                gap: 2px;
+            }
+            .editor-toolbar button,
+            .custom-file-upload {
+                min-height: 26px !important;
+                height: 26px !important;
+                padding: 0 5px !important;
+                font-size: 12px !important;
+            }
+            .toolbar-row-primary .font-family-select {
+                min-width: 84px !important;
+                max-width: 96px;
+                height: 26px;
+                font-size: 12px;
+                padding: 0 4px;
+            }
+            .toolbar-row-primary .font-size-select {
+                min-width: 50px !important;
+                height: 26px;
+                font-size: 12px;
+                padding: 0 4px;
+            }
+            .toolbar-ribbon-btn {
+                min-height: 30px !important;
+                height: auto !important;
+                padding: 2px 4px !important;
+                gap: 1px !important;
+            }
+            .toolbar-ribbon-btn i {
+                font-size: 12px;
+            }
+            .toolbar-ribbon-btn span {
+                font-size: 10px;
+            }
+            .toolbar-ribbon-split .color-btn-main {
+                min-height: 30px !important;
+                height: auto !important;
+                padding: 2px 4px !important;
+            }
+            .toolbar-ribbon-divider {
+                height: 20px;
+                margin: 0 1px;
+            }
+            .btn-primary,
+            .btn-secondary,
+            .chat-quick-btn {
+                min-height: 38px;
+            }
             .btn-convert {
                 position: sticky;
-                bottom: 10px;
+                bottom: max(10px, env(safe-area-inset-bottom));
                 z-index: 100;
+                padding: 12px 16px;
+                margin-top: 14px;
             }
         }
 
@@ -2516,6 +2569,7 @@
 
         /* 모바일 반응형 탭 바 */
         .mobile-tabs {
+            display: none;
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -2524,12 +2578,21 @@
             padding-top: max(6px, env(safe-area-inset-top));
             gap: 6px;
         }
+        @media screen and (max-width: 768px) {
+            .mobile-tabs {
+                display: flex !important;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
         .mobile-tabs button {
-            min-height: 44px;
-            border-radius: var(--radius-sm);
+            flex: 1 1 0;
+            min-height: 34px;
+            padding: 5px 8px;
+            border-radius: 8px;
             border-bottom: none;
             color: var(--text-secondary);
-            font-size: 14.5px;
+            font-size: 13.5px;
             font-weight: 600 !important;
             transition: color 0.15s, background-color 0.15s;
         }
@@ -2543,33 +2606,104 @@
             body {
                 padding: 0;
                 background: var(--bg-primary);
+                line-height: 1.45;
                 padding-bottom: env(safe-area-inset-bottom);
             }
             .input-panel,
             .preview-panel,
             .chatbot-panel {
+                display: none !important;
                 border-radius: 0;
                 border: none;
                 box-shadow: none;
-                padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+                padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+            }
+            .input-panel.active,
+            .preview-panel.active,
+            .chatbot-panel.active {
+                display: flex !important;
+                flex-direction: column;
+            }
+            h2.panel-title {
+                font-size: 16px !important;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+                gap: 6px 10px;
+            }
+            .form-group {
+                margin-bottom: 10px;
+            }
+            .form-group label {
+                margin-bottom: 4px;
+                font-size: 13px;
             }
             .form-group input[type="text"],
             .chat-input-wrapper textarea,
             .chat-config-row input,
             .chat-config-row select {
                 font-size: 16px;
+                padding: 8px 10px;
+            }
+            .toolbar-row-primary {
+                padding: 3px 6px;
+                gap: 2px;
+            }
+            .toolbar-row-ribbon {
+                padding: 2px 6px;
+                gap: 2px;
             }
             .editor-toolbar button,
-            .custom-file-upload,
+            .custom-file-upload {
+                min-height: 26px !important;
+                height: 26px !important;
+                padding: 0 5px !important;
+                font-size: 12px !important;
+            }
+            .toolbar-row-primary .font-family-select {
+                min-width: 84px !important;
+                max-width: 96px;
+                height: 26px;
+                font-size: 12px;
+                padding: 0 4px;
+            }
+            .toolbar-row-primary .font-size-select {
+                min-width: 50px !important;
+                height: 26px;
+                font-size: 12px;
+                padding: 0 4px;
+            }
+            .toolbar-ribbon-btn {
+                min-height: 30px !important;
+                height: auto !important;
+                padding: 2px 4px !important;
+                gap: 1px !important;
+            }
+            .toolbar-ribbon-btn i {
+                font-size: 12px;
+            }
+            .toolbar-ribbon-btn span {
+                font-size: 10px;
+            }
+            .toolbar-ribbon-split .color-btn-main {
+                min-height: 30px !important;
+                height: auto !important;
+                padding: 2px 4px !important;
+            }
+            .toolbar-ribbon-divider {
+                height: 20px;
+                margin: 0 1px;
+            }
             .btn-primary,
             .btn-secondary,
             .chat-quick-btn {
-                min-height: 44px;
+                min-height: 38px;
             }
             .btn-convert {
                 position: sticky;
-                bottom: max(12px, env(safe-area-inset-bottom));
+                bottom: max(10px, env(safe-area-inset-bottom));
                 z-index: 100;
+                padding: 12px 16px;
+                margin-top: 14px;
             }
         }
 
@@ -3322,14 +3456,14 @@
                 <button onclick="openTableModal(event)" onmousedown="event.preventDefault()" title="표 삽입"><i class="fas fa-table" style="font-size:12px;"></i> 표 삽입</button>
                 <select onchange="changeFontSize(this)" class="font-size-select" onmousedown="event.stopPropagation()">
                     <option value="6px">6px</option><option value="8px">8px</option><option value="9px">9px</option>
-                    <option value="10px">10px</option><option value="11px">11px</option><option value="12px" selected>12px (기본)</option>
+                    <option value="10px">10px</option><option value="11px">11px</option><option value="12px" selected>12px</option>
                     <option value="14px">14px</option><option value="16px">16px</option><option value="18px">18px</option>
                     <option value="20px">20px</option><option value="22px">22px</option><option value="24px">24px</option>
                     <option value="26px">26px</option><option value="28px">28px</option><option value="36px">36px</option>
                     <option value="48px">48px</option>
                 </select>
                 <select onchange="changeFontFamily(this)" class="font-family-select" onmousedown="event.stopPropagation()">
-                    <option value="'Pretendard', sans-serif" selected>Pretendard (프리텐다드)</option>
+                    <option value="'Pretendard', sans-serif" selected>Pretendard</option>
                     <option value="'LG Smart UI Regular', 'LG Smart UI', '맑은 고딕'">LG 스마트체</option>
                     <option value="맑은 고딕">맑은 고딕</option>
                     <option value="돋움">돋움</option>
